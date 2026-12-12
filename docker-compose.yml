@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:13-alpine
+    container_name: netology_postgres
+    environment:
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: apppassword
+      POSTGRES_DB: appdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data:/var/lib/postgresql/data
+    restart: always
